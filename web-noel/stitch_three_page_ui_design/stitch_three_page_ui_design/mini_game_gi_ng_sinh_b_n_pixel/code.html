@@ -1,0 +1,281 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Game Giáng Sinh — Ngôi Làng Tuyết Pixel</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'winter-night': '#0B132B',
+            'winter-surface': '#131E3A',
+            'winter-surface-high': '#1D2B4F',
+            'winter-border': '#334674',
+            'snow-white': '#F8FAFC',
+            'frost-muted': '#CBD5E1',
+            'christmas-red': '#C81E32',
+            'christmas-red-hover': '#A51829',
+            'pine-green': '#15803D',
+            'pine-green-hover': '#166534',
+            'star-gold': '#F59E0B',
+            'on-gold': '#1E1B18'
+          },
+          borderRadius: {
+            'sm': '0px',
+            'md': '0px',
+            'full': '0px'
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+            'page-margin': '16px'
+          },
+          fontFamily: {
+            'headline': ['"Pixelify Sans"', 'sans-serif'],
+            'body': ['"Be Vietnam Pro"', 'sans-serif'],
+            'mono': ['"Space Mono"', 'monospace']
+          },
+          fontSize: {
+            'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }]
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Pixelify+Sans:wght@600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .pixel-panel {
+      border: 2px solid #050814 !important;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.16), inset 0 -3px 0 rgba(0, 0, 0, 0.45), 0 4px 0 #050814;
+    }
+    .pixel-panel-gold {
+      border: 2px solid #F59E0B !important;
+      box-shadow: inset 0 2px 0 rgba(253, 224, 71, 0.24), inset 0 -3px 0 rgba(0, 0, 0, 0.45), 0 0 0 2px #050814, 0 5px 0 #050814;
+    }
+    .pixel-btn {
+      border: 2px solid #050814 !important;
+      box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.28), inset 0 -4px 0 rgba(0, 0, 0, 0.35), 0 4px 0 #050814;
+      transition: transform 80ms steps(2), box-shadow 80ms steps(2);
+    }
+    .pixel-btn:active {
+      transform: translateY(2px);
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.2), inset 0 -2px 0 rgba(0, 0, 0, 0.35), 0 2px 0 #050814;
+    }
+    .pixel-badge {
+      border: 2px solid #050814 !important;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.22), 0 2px 0 #050814;
+    }
+  </style>
+</head>
+<body class="bg-winter-night text-snow-white font-body antialiased">
+  <div class="relative max-w-[390px] mx-auto overflow-hidden flex flex-col gap-8 py-12 bg-winter-night">
+
+    <!-- Cozy Christmas Winter Scene Background -->
+    <img src="images/image_1.png" alt="Khung cảnh đêm Giáng Sinh mùa đông tuyết rơi và cây thông sáng đèn" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none">
+    <!-- Scrim for readability while preserving Christmas winter scene -->
+    <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-b from-winter-night/55 via-winter-night/20 to-winter-night/65 pointer-events-none"></div>
+
+    <!-- Top Intro Header -->
+    <header class="relative z-10 px-page-margin flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <span class="pixel-badge inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-christmas-red text-snow-white">
+          <span class="material-symbols-outlined text-label-md text-star-gold" aria-hidden="true">ac_unit</span>
+          <span data-design-text-token="label-md" class="font-body text-label-md">Giáng Sinh</span>
+        </span>
+        <span class="pixel-badge inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-winter-surface/90 text-star-gold">
+          <span class="material-symbols-outlined text-label-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">stadia_controller</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">MINI GAME</span>
+        </span>
+      </div>
+
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-snow-white text-balance">
+        Giáng Sinh Ấm Áp: Hành Trình Kỷ Niệm
+      </h1>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-frost-muted text-pretty">
+        Tạo mini game Giáng Sinh 8 màn mang câu hỏi kỷ niệm và ảnh đôi của riêng hai bạn.
+      </p>
+    </header>
+
+    <!-- Main Content: 2 thẻ (Chơi thử miễn phí + Gói Trọn Vẹn 8 Màn) -->
+    <main class="relative z-10 px-page-margin flex flex-col gap-8">
+
+      <!-- Card 1: Chơi thử miễn phí -->
+      <section aria-labelledby="demo-heading" class="pixel-panel relative bg-winter-surface/85 p-gutter-lg flex flex-col gap-gutter-md">
+        <!-- 16-bit Pixel Santa sitting on top-right edge with legs dangling down -->
+        <svg aria-hidden="true" class="pointer-events-none absolute -top-9 right-4 z-20 w-12 h-12 drop-shadow-md" viewBox="0 0 24 24" shape-rendering="crispEdges">
+          <rect x="8" y="1" width="6" height="1" fill="#050814"></rect>
+          <rect x="7" y="2" width="1" height="2" fill="#050814"></rect>
+          <rect x="14" y="2" width="2" height="1" fill="#050814"></rect>
+          <rect x="8" y="2" width="6" height="2" fill="#DC2626"></rect>
+          <rect x="9" y="2" width="3" height="1" fill="#F87171"></rect>
+          <rect x="15" y="3" width="3" height="3" fill="#050814"></rect>
+          <rect x="16" y="4" width="2" height="2" fill="#F8FAFC"></rect>
+          <rect x="6" y="4" width="10" height="3" fill="#050814"></rect>
+          <rect x="7" y="5" width="8" height="2" fill="#F8FAFC"></rect>
+          <rect x="7" y="6" width="8" height="1" fill="#CBD5E1"></rect>
+          <rect x="6" y="7" width="10" height="4" fill="#050814"></rect>
+          <rect x="7" y="7" width="8" height="3" fill="#FDBA74"></rect>
+          <rect x="8" y="8" width="1" height="1" fill="#050814"></rect>
+          <rect x="12" y="8" width="1" height="1" fill="#050814"></rect>
+          <rect x="10" y="9" width="2" height="1" fill="#F87171"></rect>
+          <rect x="6" y="10" width="10" height="4" fill="#050814"></rect>
+          <rect x="7" y="10" width="8" height="3" fill="#F8FAFC"></rect>
+          <rect x="8" y="12" width="6" height="1" fill="#CBD5E1"></rect>
+          <rect x="5" y="13" width="12" height="6" fill="#050814"></rect>
+          <rect x="6" y="13" width="10" height="4" fill="#DC2626"></rect>
+          <rect x="6" y="13" width="3" height="3" fill="#991B1B"></rect>
+          <rect x="14" y="14" width="2" height="2" fill="#F8FAFC"></rect>
+          <rect x="5" y="14" width="2" height="2" fill="#F8FAFC"></rect>
+          <rect x="6" y="16" width="10" height="2" fill="#1E1B18"></rect>
+          <rect x="10" y="16" width="3" height="2" fill="#F59E0B"></rect>
+          <rect x="11" y="16" width="1" height="1" fill="#FDE047"></rect>
+          <rect x="6" y="19" width="4" height="4" fill="#050814"></rect>
+          <rect x="7" y="19" width="2" height="2" fill="#DC2626"></rect>
+          <rect x="6" y="21" width="3" height="2" fill="#1E1B18"></rect>
+          <rect x="12" y="19" width="4" height="4" fill="#050814"></rect>
+          <rect x="13" y="19" width="2" height="2" fill="#DC2626"></rect>
+          <rect x="13" y="21" width="3" height="2" fill="#1E1B18"></rect>
+        </svg>
+
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs pr-10">
+            <h2 id="demo-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-snow-white">Chơi thử miễn phí</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-frost-muted">
+              Trải nghiệm trước bản demo 8 màn để xem hiệu ứng và cách chơi.
+            </p>
+          </div>
+          <span class="material-symbols-outlined text-headline-lg text-star-gold shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">stadia_controller</span>
+        </div>
+
+        <div class="relative">
+          <!-- 16-bit Pixel Snowman leaning against left edge of green button -->
+          <svg aria-hidden="true" class="pointer-events-none absolute -top-5 -left-1 z-20 w-10 h-12 drop-shadow-md" viewBox="0 0 20 24" shape-rendering="crispEdges">
+            <rect x="6" y="1" width="8" height="4" fill="#050814"></rect>
+            <rect x="7" y="2" width="6" height="2" fill="#1E293B"></rect>
+            <rect x="4" y="4" width="12" height="2" fill="#050814"></rect>
+            <rect x="6" y="4" width="8" height="1" fill="#DC2626"></rect>
+            <rect x="5" y="6" width="10" height="6" fill="#050814"></rect>
+            <rect x="6" y="6" width="8" height="5" fill="#F8FAFC"></rect>
+            <rect x="6" y="10" width="8" height="1" fill="#CBD5E1"></rect>
+            <rect x="8" y="8" width="1" height="1" fill="#050814"></rect>
+            <rect x="11" y="8" width="1" height="1" fill="#050814"></rect>
+            <rect x="10" y="9" width="4" height="1" fill="#F59E0B"></rect>
+            <rect x="13" y="9" width="1" height="1" fill="#D97706"></rect>
+            <rect x="4" y="11" width="12" height="3" fill="#050814"></rect>
+            <rect x="5" y="12" width="10" height="2" fill="#DC2626"></rect>
+            <rect x="8" y="12" width="2" height="2" fill="#FDE047"></rect>
+            <rect x="12" y="14" width="3" height="3" fill="#DC2626"></rect>
+            <rect x="12" y="16" width="3" height="1" fill="#FDE047"></rect>
+            <rect x="3" y="14" width="13" height="8" fill="#050814"></rect>
+            <rect x="4" y="14" width="11" height="7" fill="#F8FAFC"></rect>
+            <rect x="4" y="19" width="11" height="2" fill="#CBD5E1"></rect>
+            <rect x="9" y="16" width="1" height="1" fill="#050814"></rect>
+            <rect x="9" y="18" width="1" height="1" fill="#050814"></rect>
+            <rect x="15" y="15" width="4" height="1" fill="#78350F"></rect>
+            <rect x="17" y="14" width="1" height="1" fill="#78350F"></rect>
+          </svg>
+
+          <a href="../chi-tiet/ChiTiet.html" id="play-demo-btn" class="pixel-btn w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md bg-pine-green hover:bg-pine-green-hover text-snow-white">
+            <span data-design-text-token="label-lg" class="font-body text-label-lg pl-4">▶ Bắt đầu chơi thử</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Card 2: Gói Trọn Vẹn (8 Màn) — 29.000đ -->
+      <section aria-labelledby="purchase-heading" class="pixel-panel-gold relative bg-winter-surface/85 p-gutter-lg pt-gutter-xl flex flex-col gap-gutter-md mt-gutter-xs">
+        <!-- Crisp True-Square Repeating Pixel Snow Cap & Icicles -->
+        <svg aria-hidden="true" class="pointer-events-none absolute -top-2 left-0 w-full h-4 z-20" shape-rendering="crispEdges">
+          <defs>
+            <pattern id="snow-cap-3" width="64" height="16" patternUnits="userSpaceOnUse">
+              <rect x="0" y="4" width="64" height="4" fill="#F8FAFC"></rect>
+              <rect x="2" y="1" width="24" height="3" fill="#F8FAFC"></rect>
+              <rect x="38" y="2" width="20" height="2" fill="#F8FAFC"></rect>
+              <rect x="0" y="8" width="64" height="2" fill="#CBD5E1"></rect>
+              <rect x="10" y="10" width="4" height="4" fill="#BAE6FD"></rect>
+              <rect x="12" y="14" width="2" height="2" fill="#F8FAFC"></rect>
+              <rect x="30" y="10" width="2" height="2" fill="#BAE6FD"></rect>
+              <rect x="48" y="10" width="4" height="3" fill="#BAE6FD"></rect>
+            </pattern>
+          </defs>
+          <rect width="100%" height="16" fill="url(#snow-cap-3)"></rect>
+        </svg>
+
+        <div class="flex items-start justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="purchase-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-snow-white">Gói Trọn Vẹn (8 Màn)</h2>
+          </div>
+          <div class="flex flex-col items-end shrink-0">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-star-gold tabular-nums">29.000đ</span>
+          </div>
+        </div>
+
+        <p data-design-text-token="body-md" class="font-body text-body-md text-frost-muted">
+          Mở khóa đầy đủ 8 màn chơi cá nhân hóa: Cây thông, Tiệm bánh, Mê cung, Xưởng quà, Phòng thí nghiệm, Ghép ảnh, Con đường ánh sáng và Hộp quà thư tay.
+        </p>
+
+        <div class="relative">
+          <!-- 16-bit Pixel Candy Cane (left) & Gift Box (right) -->
+          <svg aria-hidden="true" class="pointer-events-none absolute -top-3 left-3 z-20 w-5 h-6 drop-shadow" viewBox="0 0 12 14" shape-rendering="crispEdges">
+            <rect x="4" y="0" width="5" height="1" fill="#050814"></rect>
+            <rect x="3" y="1" width="1" height="3" fill="#050814"></rect>
+            <rect x="8" y="1" width="2" height="4" fill="#050814"></rect>
+            <rect x="4" y="1" width="4" height="2" fill="#DC2626"></rect>
+            <rect x="3" y="3" width="2" height="2" fill="#F8FAFC"></rect>
+            <rect x="7" y="3" width="2" height="2" fill="#F8FAFC"></rect>
+            <rect x="2" y="5" width="4" height="8" fill="#050814"></rect>
+            <rect x="3" y="5" width="2" height="2" fill="#DC2626"></rect>
+            <rect x="3" y="7" width="2" height="2" fill="#F8FAFC"></rect>
+            <rect x="3" y="9" width="2" height="2" fill="#DC2626"></rect>
+            <rect x="3" y="11" width="2" height="2" fill="#F8FAFC"></rect>
+          </svg>
+          <svg aria-hidden="true" class="pointer-events-none absolute -top-3 right-3 z-20 w-6 h-6 drop-shadow" viewBox="0 0 14 14" shape-rendering="crispEdges">
+            <rect x="3" y="1" width="3" height="2" fill="#F59E0B"></rect>
+            <rect x="8" y="1" width="3" height="2" fill="#F59E0B"></rect>
+            <rect x="5" y="2" width="4" height="1" fill="#FDE047"></rect>
+            <rect x="1" y="3" width="12" height="10" fill="#050814"></rect>
+            <rect x="2" y="4" width="10" height="2" fill="#DC2626"></rect>
+            <rect x="2" y="6" width="10" height="6" fill="#15803D"></rect>
+            <rect x="6" y="4" width="2" height="8" fill="#F59E0B"></rect>
+            <rect x="6" y="4" width="2" height="2" fill="#FDE047"></rect>
+          </svg>
+          <button id="confirm-buy-btn" type="button" class="confirm-buy-btn pixel-btn w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md bg-christmas-red hover:bg-christmas-red-hover text-snow-white">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_cart_checkout</span>
+            <span id="confirm-buy-label" data-design-text-token="label-lg" class="confirm-buy-label font-body text-label-lg">Xác nhận mua • 29.000đ</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    document.querySelectorAll('.confirm-buy-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const label = btn.querySelector('.confirm-buy-label');
+        btn.classList.remove('bg-christmas-red', 'hover:bg-christmas-red-hover');
+        btn.classList.add('bg-pine-green');
+        if (label) label.textContent = 'Đã xác nhận mua thành công!';
+      });
+    });
+  </script>
+
+
+</body></html>

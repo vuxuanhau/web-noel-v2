@@ -1,0 +1,344 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thanh Toán QR &amp; Nhận Link Game — Giáng Sinh Mùa Đông</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'winter-night': '#0B132B',
+            'winter-surface': '#131E3A',
+            'winter-surface-high': '#1D2B4F',
+            'winter-border': '#334674',
+            'snow-white': '#F8FAFC',
+            'frost-muted': '#CBD5E1',
+            'christmas-red': '#C81E32',
+            'christmas-red-hover': '#A51829',
+            'pine-green': '#15803D',
+            'pine-green-hover': '#166534',
+            'star-gold': '#F59E0B',
+            'on-gold': '#1E1B18'
+          },
+          borderRadius: {
+            'sm': '0px',
+            'md': '0px',
+            'full': '0px'
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+            'page-margin': '16px'
+          },
+          fontFamily: {
+            'headline': ['"Pixelify Sans"', 'sans-serif'],
+            'body': ['"Be Vietnam Pro"', 'sans-serif'],
+            'mono': ['"Space Mono"', 'monospace']
+          },
+          fontSize: {
+            'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+            'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }]
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Pixelify+Sans:wght@600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .pixel-panel {
+      border: 2px solid #050814 !important;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.16), inset 0 -3px 0 rgba(0, 0, 0, 0.45), 0 4px 0 #050814;
+    }
+    .pixel-panel-gold {
+      border: 2px solid #F59E0B !important;
+      box-shadow: inset 0 2px 0 rgba(253, 224, 71, 0.24), inset 0 -3px 0 rgba(0, 0, 0, 0.45), 0 0 0 2px #050814, 0 5px 0 #050814;
+    }
+    .pixel-btn {
+      border: 2px solid #050814 !important;
+      box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.28), inset 0 -4px 0 rgba(0, 0, 0, 0.35), 0 4px 0 #050814;
+      transition: transform 80ms steps(2), box-shadow 80ms steps(2);
+    }
+    .pixel-btn:active {
+      transform: translateY(2px);
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.2), inset 0 -2px 0 rgba(0, 0, 0, 0.35), 0 2px 0 #050814;
+    }
+    .pixel-badge {
+      border: 2px solid #050814 !important;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.22), 0 2px 0 #050814;
+    }
+  </style>
+</head>
+<body class="bg-winter-night text-snow-white font-body antialiased">
+  <div class="relative min-h-[884px] max-w-[390px] mx-auto overflow-hidden flex flex-col bg-winter-night" style="background-image: url(&#39;images/image_1.png&#39;); background-size: 100% auto; background-repeat: repeat-y; background-position: top center;" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div aria-hidden="true" class="absolute inset-0 bg-winter-night/20 pointer-events-none"></div>
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-winter-night/90 border-b-2 border-[#050814] px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <a href="../kham-pha/KhamPha.html" aria-label="Quay lại trang giới thiệu" class="pixel-btn inline-flex items-center justify-center w-10 h-10 bg-winter-surface text-snow-white">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <div class="flex flex-col items-center">
+        <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-snow-white">Thanh Toán QR Noel</h1>
+        <span data-design-text-token="label-md" class="font-body text-label-md text-star-gold">Quét mã nhận link game ngay</span>
+      </div>
+
+      <span class="pixel-badge inline-flex items-center justify-center px-gutter-sm py-gutter-xs bg-christmas-red text-snow-white">
+        <span class="material-symbols-outlined text-label-md text-star-gold" aria-hidden="true">qr_code_2</span>
+      </span>
+    </header>
+
+    <!-- Main Payment & Game Link Content -->
+    <main class="relative z-10 flex-1 px-page-margin py-gutter-lg pb-gutter-xl flex flex-col gap-gutter-lg">
+
+      <!-- Card 1: QR Chuyển Khoản -->
+      <section aria-labelledby="qr-heading" class="pixel-panel relative bg-winter-surface/80 p-gutter-lg pt-gutter-xl flex flex-col gap-gutter-md mt-gutter-xs">
+        <!-- Crisp True-Square Repeating Pixel Pine Garland & String Lights -->
+        <svg aria-hidden="true" class="pointer-events-none absolute -top-2 left-0 w-full h-4 z-20" shape-rendering="crispEdges">
+          <defs>
+            <pattern id="garland-1" width="64" height="16" patternUnits="userSpaceOnUse">
+              <rect x="0" y="2" width="64" height="4" fill="#064E3B"></rect>
+              <rect x="2" y="0" width="60" height="2" fill="#15803D"></rect>
+              <rect x="6" y="4" width="14" height="3" fill="#15803D"></rect>
+              <rect x="26" y="4" width="16" height="3" fill="#15803D"></rect>
+              <rect x="48" y="4" width="14" height="3" fill="#15803D"></rect>
+              <rect x="10" y="2" width="6" height="2" fill="#22C55E"></rect>
+              <rect x="32" y="2" width="6" height="2" fill="#22C55E"></rect>
+              <rect x="52" y="2" width="6" height="2" fill="#22C55E"></rect>
+              <rect x="11" y="7" width="4" height="4" fill="#050814"></rect>
+              <rect x="12" y="8" width="2" height="2" fill="#EF4444"></rect>
+              <rect x="12" y="8" width="1" height="1" fill="#FCA5A5"></rect>
+              <rect x="33" y="7" width="4" height="4" fill="#050814"></rect>
+              <rect x="34" y="8" width="2" height="2" fill="#F59E0B"></rect>
+              <rect x="34" y="8" width="1" height="1" fill="#FDE047"></rect>
+              <rect x="53" y="7" width="4" height="4" fill="#050814"></rect>
+              <rect x="54" y="8" width="2" height="2" fill="#38BDF8"></rect>
+              <rect x="54" y="8" width="1" height="1" fill="#E0F2FE"></rect>
+            </pattern>
+          </defs>
+          <rect width="100%" height="16" fill="url(#garland-1)"></rect>
+        </svg>
+
+        <div class="flex items-start justify-between gap-gutter-sm pb-gutter-sm border-b-2 border-winter-border">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="qr-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-snow-white">Quét mã chuyển khoản</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-frost-muted">Gói Trọn Vẹn (8 Màn)</p>
+          </div>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-star-gold tabular-nums shrink-0">29.000đ</span>
+        </div>
+
+        <!-- Crisp QR Code Frame with 16-bit pixel Yeti hugging top-left corner -->
+        <div class="flex flex-col items-center gap-gutter-sm py-gutter-xs">
+          <div class="pixel-panel-gold relative bg-snow-white p-gutter-md">
+            <!-- 16-bit Pixel Yeti hugging top-left corner -->
+            <svg aria-hidden="true" class="pointer-events-none absolute -top-5 -left-5 z-20 w-12 h-12 drop-shadow-md" viewBox="0 0 22 22" shape-rendering="crispEdges">
+              <rect x="4" y="1" width="3" height="3" fill="#050814"></rect>
+              <rect x="5" y="2" width="1" height="2" fill="#CBD5E1"></rect>
+              <rect x="13" y="1" width="3" height="3" fill="#050814"></rect>
+              <rect x="14" y="2" width="1" height="2" fill="#CBD5E1"></rect>
+              <rect x="4" y="4" width="12" height="10" fill="#050814"></rect>
+              <rect x="3" y="6" width="14" height="6" fill="#050814"></rect>
+              <rect x="5" y="5" width="10" height="8" fill="#F8FAFC"></rect>
+              <rect x="4" y="7" width="12" height="4" fill="#E2E8F0"></rect>
+              <rect x="6" y="7" width="8" height="4" fill="#BAE6FD"></rect>
+              <rect x="7" y="8" width="2" height="2" fill="#050814"></rect>
+              <rect x="7" y="8" width="1" height="1" fill="#F8FAFC"></rect>
+              <rect x="11" y="8" width="2" height="2" fill="#050814"></rect>
+              <rect x="11" y="8" width="1" height="1" fill="#F8FAFC"></rect>
+              <rect x="9" y="10" width="2" height="1" fill="#38BDF8"></rect>
+              <rect x="15" y="10" width="5" height="4" fill="#050814"></rect>
+              <rect x="15" y="11" width="4" height="2" fill="#F8FAFC"></rect>
+              <rect x="3" y="13" width="5" height="6" fill="#050814"></rect>
+              <rect x="4" y="14" width="3" height="4" fill="#F8FAFC"></rect>
+              <rect x="7" y="14" width="6" height="3" fill="#CBD5E1"></rect>
+            </svg>
+
+            <svg width="168" height="168" viewBox="0 0 21 21" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mã QR chuyển khoản VietQR">
+              <rect width="21" height="21" fill="#F8FAFC"></rect>
+              <rect x="1" y="1" width="7" height="7" fill="#0B132B"></rect>
+              <rect x="2" y="2" width="5" height="5" fill="#F8FAFC"></rect>
+              <rect x="3" y="3" width="3" height="3" fill="#C81E32"></rect>
+              <rect x="13" y="1" width="7" height="7" fill="#0B132B"></rect>
+              <rect x="14" y="2" width="5" height="5" fill="#F8FAFC"></rect>
+              <rect x="15" y="3" width="3" height="3" fill="#C81E32"></rect>
+              <rect x="1" y="13" width="7" height="7" fill="#0B132B"></rect>
+              <rect x="2" y="14" width="5" height="5" fill="#F8FAFC"></rect>
+              <rect x="3" y="15" width="3" height="3" fill="#15803D"></rect>
+              <rect x="9" y="1" width="1" height="1" fill="#0B132B"></rect>
+              <rect x="11" y="1" width="1" height="1" fill="#0B132B"></rect>
+              <rect x="9" y="3" width="2" height="1" fill="#0B132B"></rect>
+              <rect x="10" y="5" width="1" height="2" fill="#0B132B"></rect>
+              <rect x="9" y="7" width="1" height="1" fill="#0B132B"></rect>
+              <rect x="11" y="7" width="1" height="1" fill="#0B132B"></rect>
+              <rect x="1" y="9" width="2" height="1" fill="#0B132B"></rect>
+              <rect x="4" y="9" width="2" height="1" fill="#0B132B"></rect>
+              <rect x="7" y="9" width="2" height="1" fill="#0B132B"></rect>
+              <rect x="10" y="9" width="2" height="2" fill="#C81E32"></rect>
+              <rect x="13" y="9" width="2" height="1" fill="#0B132B"></rect>
+              <rect x="17" y="9" width="3" height="1" fill="#0B132B"></rect>
+              <rect x="2" y="11" width="2" height="1" fill="#0B132B"></rect>
+              <rect x="6" y="11" width="2" height="1" fill="#0B132B"></rect>
+              <rect x="9" y="11" width="1" height="1" fill="#0B132B"></rect>
+              <rect x="12" y="11" width="2" height="1" fill="#0B132B"></rect>
+              <rect x="15" y="11" width="2" height="1" fill="#0B132B"></rect>
+              <rect x="18" y="11" width="2" height="1" fill="#0B132B"></rect>
+              <rect x="9" y="13" width="1" height="2" fill="#0B132B"></rect>
+              <rect x="11" y="13" width="2" height="1" fill="#0B132B"></rect>
+              <rect x="14" y="13" width="2" height="2" fill="#0B132B"></rect>
+              <rect x="18" y="13" width="2" height="1" fill="#0B132B"></rect>
+              <rect x="10" y="15" width="2" height="1" fill="#0B132B"></rect>
+              <rect x="13" y="15" width="1" height="2" fill="#0B132B"></rect>
+              <rect x="17" y="15" width="2" height="2" fill="#0B132B"></rect>
+              <rect x="9" y="17" width="2" height="2" fill="#0B132B"></rect>
+              <rect x="12" y="18" width="2" height="2" fill="#0B132B"></rect>
+              <rect x="15" y="17" width="1" height="3" fill="#0B132B"></rect>
+              <rect x="18" y="18" width="2" height="2" fill="#0B132B"></rect>
+            </svg>
+          </div>
+          <span data-design-text-token="label-md" class="font-body text-label-md text-frost-muted">Hỗ trợ mọi app Ngân hàng &amp; Ví điện tử</span>
+        </div>
+
+        <!-- Bank Transfer Info -->
+        <div class="pixel-panel bg-winter-surface-high/95 p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-frost-muted">Ngân hàng</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg text-snow-white">Vietcombank</span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-frost-muted">Số tài khoản</span>
+            <button id="copy-stk-btn" type="button" class="inline-flex items-center gap-gutter-xs text-star-gold hover:underline">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">1028 4920 88</span>
+              <span class="material-symbols-outlined text-label-md" aria-hidden="true">content_copy</span>
+            </button>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-body text-label-md text-frost-muted">Nội dung CK</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-snow-white tabular-nums">NOEL2026 YETI</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="relative">
+            <!-- 16-bit Santa hat placed on top-right corner of red button -->
+            <svg aria-hidden="true" class="pointer-events-none absolute -top-4 -right-1 z-20 w-9 h-8 drop-shadow-md" viewBox="0 0 18 16" shape-rendering="crispEdges">
+              <rect x="5" y="1" width="6" height="2" fill="#050814"></rect>
+              <rect x="6" y="2" width="4" height="2" fill="#DC2626"></rect>
+              <rect x="11" y="2" width="4" height="4" fill="#050814"></rect>
+              <rect x="12" y="3" width="2" height="2" fill="#F8FAFC"></rect>
+              <rect x="3" y="3" width="8" height="4" fill="#050814"></rect>
+              <rect x="4" y="4" width="6" height="3" fill="#DC2626"></rect>
+              <rect x="5" y="4" width="3" height="1" fill="#F87171"></rect>
+              <rect x="2" y="7" width="10" height="4" fill="#050814"></rect>
+              <rect x="3" y="7" width="8" height="3" fill="#991B1B"></rect>
+              <rect x="1" y="10" width="12" height="4" fill="#050814"></rect>
+              <rect x="2" y="11" width="10" height="2" fill="#F8FAFC"></rect>
+              <rect x="2" y="12" width="10" height="1" fill="#CBD5E1"></rect>
+            </svg>
+            <button id="paid-btn" type="button" class="pixel-btn w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md bg-christmas-red hover:bg-christmas-red-hover text-snow-white">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+              <span id="paid-btn-label" data-design-text-token="label-lg" class="font-body text-label-lg">Tôi đã chuyển khoản</span>
+            </button>
+          </div>
+          <p data-design-text-token="label-md" class="font-body text-label-md text-frost-muted text-center">
+            Hệ thống tự động mở khóa link ngay sau khi nhận được chuyển khoản.
+          </p>
+        </div>
+      </section>
+
+      <!-- Card 2: Trả Link Game Sau Thanh Toán -->
+      <section id="game-link-card" aria-labelledby="link-heading" class="pixel-panel-gold relative bg-winter-surface/80 p-gutter-lg pt-gutter-xl flex flex-col gap-gutter-md mt-gutter-xs">
+        <svg aria-hidden="true" class="pointer-events-none absolute -top-2 left-0 w-full h-4 z-20" shape-rendering="crispEdges">
+          <defs>
+            <pattern id="garland-2" width="64" height="16" patternUnits="userSpaceOnUse">
+              <rect x="0" y="2" width="64" height="4" fill="#064E3B"></rect>
+              <rect x="2" y="0" width="60" height="2" fill="#15803D"></rect>
+              <rect x="6" y="4" width="14" height="3" fill="#15803D"></rect>
+              <rect x="26" y="4" width="16" height="3" fill="#15803D"></rect>
+              <rect x="48" y="4" width="14" height="3" fill="#15803D"></rect>
+              <rect x="10" y="2" width="6" height="2" fill="#22C55E"></rect>
+              <rect x="32" y="2" width="6" height="2" fill="#22C55E"></rect>
+              <rect x="52" y="2" width="6" height="2" fill="#22C55E"></rect>
+              <rect x="11" y="7" width="4" height="4" fill="#050814"></rect>
+              <rect x="12" y="8" width="2" height="2" fill="#F59E0B"></rect>
+              <rect x="12" y="8" width="1" height="1" fill="#FDE047"></rect>
+              <rect x="33" y="7" width="4" height="4" fill="#050814"></rect>
+              <rect x="34" y="8" width="2" height="2" fill="#EF4444"></rect>
+              <rect x="34" y="8" width="1" height="1" fill="#FCA5A5"></rect>
+              <rect x="53" y="7" width="4" height="4" fill="#050814"></rect>
+              <rect x="54" y="8" width="2" height="2" fill="#38BDF8"></rect>
+              <rect x="54" y="8" width="1" height="1" fill="#E0F2FE"></rect>
+            </pattern>
+          </defs>
+          <rect width="100%" height="16" fill="url(#garland-2)"></rect>
+        </svg>
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-star-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">stadia_controller</span>
+            <h2 id="link-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-snow-white">Link vào Mini Game</h2>
+          </div>
+          <span id="status-badge" data-design-text-token="label-md" class="pixel-badge px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-label-md text-frost-muted">Chờ xác nhận</span>
+        </div>
+
+        <p id="link-desc" data-design-text-token="body-md" class="font-body text-body-md text-frost-muted">
+          Sau khi bấm &#34;Tôi đã chuyển khoản&#34;, hệ thống sẽ mở khóa đường dẫn chơi game ngay tại đây.
+        </p>
+
+        <!-- Unlocked Link Box (shown on payment confirmation) -->
+        <div id="unlocked-box" hidden class="flex flex-col gap-gutter-md">
+          <div class="pixel-panel bg-winter-surface-high p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-star-gold truncate">https://noel-pixel.game/play/YETI-2026</span>
+            <button id="copy-link-btn" type="button" aria-label="Sao chép link game" class="shrink-0 text-snow-white hover:text-star-gold">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">content_copy</span>
+            </button>
+          </div>
+
+          <a href="../chi-tiet/ChiTiet.html" class="pixel-btn w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md bg-pine-green hover:bg-pine-green-hover text-snow-white">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Mở game ngay</span>
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const paidBtn = document.getElementById('paid-btn');
+    const paidLabel = document.getElementById('paid-btn-label');
+    const statusBadge = document.getElementById('status-badge');
+    const linkDesc = document.getElementById('link-desc');
+    const unlockedBox = document.getElementById('unlocked-box');
+
+    paidBtn.addEventListener('click', () => {
+      paidBtn.classList.remove('bg-christmas-red', 'hover:bg-christmas-red-hover');
+      paidBtn.classList.add('bg-pine-green');
+      paidLabel.textContent = 'Đã xác nhận thanh toán';
+
+      statusBadge.textContent = 'Đã mở khóa';
+      statusBadge.classList.remove('bg-winter-surface-high', 'border-winter-border', 'text-frost-muted');
+      statusBadge.classList.add('bg-pine-green', 'border-star-gold', 'text-snow-white');
+
+      linkDesc.textContent = 'Thanh toán thành công! Chúc bạn săn thật nhiều quà Giáng Sinh:';
+      unlockedBox.hidden = false;
+    });
+  </script>
+
+
+</body></html>

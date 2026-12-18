@@ -1,0 +1,654 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Điền thông tin Mini Game — Giáng Sinh Mùa Đông</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'winter-night': '#0B132B',
+            'winter-surface': '#131E3A',
+            'winter-surface-high': '#1D2B4F',
+            'winter-border': '#334674',
+            'snow-white': '#F8FAFC',
+            'frost-muted': '#CBD5E1',
+            'christmas-red': '#C81E32',
+            'christmas-red-hover': '#A51829',
+            'pine-green': '#15803D',
+            'pine-green-hover': '#166534',
+            'star-gold': '#F59E0B',
+            'on-gold': '#1E1B18'
+          },
+          borderRadius: {
+            'sm': '0px',
+            'md': '0px',
+            'full': '0px'
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '12px',
+            'gutter-lg': '16px',
+            'gutter-xl': '24px',
+            'page-margin': '16px'
+          },
+          fontFamily: {
+            'headline': ['"Pixelify Sans"', 'sans-serif'],
+            'body': ['"Be Vietnam Pro"', 'sans-serif'],
+            'mono': ['"Space Mono"', 'monospace']
+          },
+          fontSize: {
+            'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+            'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+            'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+            'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '700' }],
+            'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }]
+          }
+        }
+      }
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;family=Pixelify+Sans:wght@600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .pixel-panel {
+      border: 2px solid #050814 !important;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.16), inset 0 -3px 0 rgba(0, 0, 0, 0.45), 0 4px 0 #050814;
+    }
+    .pixel-panel-gold {
+      border: 2px solid #F59E0B !important;
+      box-shadow: inset 0 2px 0 rgba(253, 224, 71, 0.24), inset 0 -3px 0 rgba(0, 0, 0, 0.45), 0 0 0 2px #050814, 0 5px 0 #050814;
+    }
+    .pixel-btn {
+      border: 2px solid #050814 !important;
+      box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.28), inset 0 -4px 0 rgba(0, 0, 0, 0.35), 0 4px 0 #050814;
+      transition: transform 80ms steps(2), box-shadow 80ms steps(2);
+    }
+    .pixel-btn:active {
+      transform: translateY(2px);
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.2), inset 0 -2px 0 rgba(0, 0, 0, 0.35), 0 2px 0 #050814;
+    }
+    .quiz-opt, .channel-chip, .month-btn {
+      border: 2px solid #050814 !important;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.14), inset 0 -2px 0 rgba(0, 0, 0, 0.35), 0 2px 0 #050814;
+    }
+    .quiz-opt[aria-pressed="true"], .channel-chip[aria-pressed="true"], .month-btn[aria-pressed="true"] {
+      border: 2px solid #F59E0B !important;
+      box-shadow: inset 0 2px 0 rgba(253, 224, 71, 0.28), inset 0 -2px 0 rgba(0, 0, 0, 0.35), 0 0 0 1px #050814, 0 3px 0 #050814;
+    }
+    .pixel-input {
+      border: 2px solid #050814 !important;
+      box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.45);
+    }
+    .pixel-badge {
+      border: 2px solid #050814 !important;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.22), 0 2px 0 #050814;
+    }
+  </style>
+</head>
+<body class="bg-winter-night text-snow-white font-body antialiased">
+  <div class="relative min-h-[884px] max-w-[390px] mx-auto overflow-hidden flex flex-col bg-winter-night" style="background-image: url(&#39;images/image_1.png&#39;); background-size: 100% auto; background-repeat: repeat-y; background-position: top center;" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div aria-hidden="true" class="absolute inset-0 bg-winter-night/20 pointer-events-none"></div>
+
+    <!-- Contextual Header -->
+    <header class="sticky top-0 z-20 bg-winter-night/90 border-b-2 border-[#050814] px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <a href="../kham-pha/KhamPha.html" aria-label="Quay lại trang giới thiệu" class="pixel-btn inline-flex items-center justify-center w-10 h-10 bg-winter-surface text-snow-white">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+      </a>
+
+      <div class="flex flex-col items-center text-center">
+        <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-snow-white">Hồ Sơ Kỷ Niệm Cặp Đôi</h1>
+        <span data-design-text-token="label-md" class="font-body text-label-md text-star-gold">Điền thông tin để tạo mini game riêng cho hai bạn</span>
+      </div>
+
+      <span class="pixel-badge inline-flex items-center justify-center px-gutter-sm py-gutter-xs bg-christmas-red text-snow-white">
+        <span class="material-symbols-outlined text-label-md text-star-gold" aria-hidden="true">favorite</span>
+      </span>
+    </header>
+
+    <!-- Main Form Content -->
+    <main class="relative z-10 flex-1 px-page-margin py-gutter-lg pb-28 flex flex-col gap-gutter-xl">
+
+      <!-- Chọn phiên bản quà tặng -->
+      <section aria-labelledby="gift-mode-title" class="pixel-panel-gold bg-winter-surface/90 p-gutter-lg flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="gift-mode-title" data-design-text-token="title-md" class="font-headline text-title-md text-star-gold">Chọn phiên bản quà tặng:</h2>
+          <span id="gift-mode-hint" data-design-text-token="label-md" class="font-body text-label-md text-frost-muted">Bạn nam tạo tặng bạn nữ</span>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" data-gift-mode="boy-to-girl" aria-pressed="true" class="channel-chip px-gutter-md py-gutter-md bg-pine-green text-snow-white text-center inline-flex items-center justify-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md text-star-gold" aria-hidden="true">male</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Nam tặng Nữ</span>
+          </button>
+          <button type="button" data-gift-mode="girl-to-boy" aria-pressed="false" class="channel-chip px-gutter-md py-gutter-md bg-winter-surface-high text-snow-white text-center inline-flex items-center justify-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-title-md text-star-gold" aria-hidden="true">female</span>
+            <span data-design-text-token="label-lg" class="font-body text-label-lg">Nữ tặng Nam</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- GROUP 1: Màn 1 - Cây thông kỷ niệm (Bắt buộc đủ 5 câu hỏi) -->
+      <section aria-labelledby="group-1-title" class="pixel-panel relative bg-winter-surface/85 p-gutter-lg flex flex-col gap-gutter-lg mt-gutter-md">
+        <!-- 16-bit Pixel Reindeer peeking over top edge -->
+        <svg aria-hidden="true" class="pointer-events-none absolute -top-7 right-10 z-20 w-12 h-10 drop-shadow-md" viewBox="0 0 22 18" shape-rendering="crispEdges">
+          <rect x="3" y="0" width="2" height="5" fill="#78350F"></rect>
+          <rect x="1" y="1" width="2" height="2" fill="#92400E"></rect>
+          <rect x="5" y="2" width="2" height="2" fill="#92400E"></rect>
+          <rect x="17" y="0" width="2" height="5" fill="#78350F"></rect>
+          <rect x="19" y="1" width="2" height="2" fill="#92400E"></rect>
+          <rect x="15" y="2" width="2" height="2" fill="#92400E"></rect>
+          <rect x="3" y="6" width="3" height="2" fill="#050814"></rect>
+          <rect x="4" y="6" width="2" height="1" fill="#B45309"></rect>
+          <rect x="16" y="6" width="3" height="2" fill="#050814"></rect>
+          <rect x="16" y="6" width="2" height="1" fill="#B45309"></rect>
+          <rect x="5" y="5" width="12" height="10" fill="#050814"></rect>
+          <rect x="6" y="6" width="10" height="8" fill="#B45309"></rect>
+          <rect x="7" y="6" width="8" height="2" fill="#D97706"></rect>
+          <rect x="7" y="8" width="2" height="2" fill="#050814"></rect>
+          <rect x="7" y="8" width="1" height="1" fill="#F8FAFC"></rect>
+          <rect x="13" y="8" width="2" height="2" fill="#050814"></rect>
+          <rect x="13" y="8" width="1" height="1" fill="#F8FAFC"></rect>
+          <rect x="9" y="10" width="4" height="3" fill="#050814"></rect>
+          <rect x="10" y="10" width="2" height="2" fill="#DC2626"></rect>
+          <rect x="10" y="10" width="1" height="1" fill="#FCA5A5"></rect>
+          <rect x="4" y="14" width="3" height="4" fill="#050814"></rect>
+          <rect x="5" y="15" width="1" height="2" fill="#78350F"></rect>
+          <rect x="15" y="14" width="3" height="4" fill="#050814"></rect>
+          <rect x="16" y="15" width="1" height="2" fill="#78350F"></rect>
+        </svg>
+
+        <div class="flex items-start justify-between gap-gutter-sm pb-gutter-sm border-b-2 border-[#050814]">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-star-gold mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">park</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 id="group-1-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-snow-white">1. Màn 1 - Cây thông kỷ niệm</h2>
+              <span data-design-text-token="label-md" class="font-body text-label-md text-star-gold">Bắt buộc đủ 5 câu hỏi • Bấm A/B/C/D để chọn đáp án đúng</span>
+            </div>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-frost-muted shrink-0">5 câu</span>
+        </div>
+
+        <!-- Câu 1 -->
+        <div class="pixel-panel bg-winter-surface-high/60 p-gutter-md flex flex-col gap-gutter-sm" data-correct-group="c1">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-star-gold">Câu 1</span>
+            <span class="correct-label font-body text-label-md text-frost-muted">Đáp án đúng: <strong class="text-star-gold">A</strong></span>
+          </div>
+          <input id="m1-q1-input" type="text" placeholder="Vd: Đố em anh thích điều gì ở em nhất?" class="pixel-input w-full px-gutter-md py-gutter-sm bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="A" aria-pressed="true" class="quiz-opt shrink-0 w-9 h-9 bg-pine-green text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn A là đáp án đúng">A</button>
+              <input type="text" placeholder="Đáp án A" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="B" aria-pressed="false" class="quiz-opt shrink-0 w-9 h-9 bg-winter-surface-high text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn B là đáp án đúng">B</button>
+              <input type="text" placeholder="Đáp án B" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="C" aria-pressed="false" class="quiz-opt shrink-0 w-9 h-9 bg-winter-surface-high text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn C là đáp án đúng">C</button>
+              <input type="text" placeholder="Đáp án C" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="D" aria-pressed="false" class="quiz-opt shrink-0 w-9 h-9 bg-winter-surface-high text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn D là đáp án đúng">D</button>
+              <input type="text" placeholder="Đáp án D" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+          </div>
+        </div>
+
+        <!-- Câu 2 -->
+        <div class="pixel-panel bg-winter-surface-high/60 p-gutter-md flex flex-col gap-gutter-sm" data-correct-group="c2">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-star-gold">Câu 2</span>
+            <span class="correct-label font-body text-label-md text-frost-muted">Đáp án đúng: <strong class="text-star-gold">A</strong></span>
+          </div>
+          <input id="m1-q2-input" type="text" placeholder="Vd: Lần đầu hai đứa đi chơi là ở đâu?" class="pixel-input w-full px-gutter-md py-gutter-sm bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="A" aria-pressed="true" class="quiz-opt shrink-0 w-9 h-9 bg-pine-green text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn A là đáp án đúng">A</button>
+              <input type="text" placeholder="Đáp án A" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="B" aria-pressed="false" class="quiz-opt shrink-0 w-9 h-9 bg-winter-surface-high text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn B là đáp án đúng">B</button>
+              <input type="text" placeholder="Đáp án B" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="C" aria-pressed="false" class="quiz-opt shrink-0 w-9 h-9 bg-winter-surface-high text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn C là đáp án đúng">C</button>
+              <input type="text" placeholder="Đáp án C" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="D" aria-pressed="false" class="quiz-opt shrink-0 w-9 h-9 bg-winter-surface-high text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn D là đáp án đúng">D</button>
+              <input type="text" placeholder="Đáp án D" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+          </div>
+        </div>
+
+        <!-- Câu 3 -->
+        <div class="pixel-panel bg-winter-surface-high/60 p-gutter-md flex flex-col gap-gutter-sm" data-correct-group="c3">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-star-gold">Câu 3</span>
+            <span class="correct-label font-body text-label-md text-frost-muted">Đáp án đúng: <strong class="text-star-gold">A</strong></span>
+          </div>
+          <input type="text" placeholder="Nhập nội dung câu hỏi 3..." class="pixel-input w-full px-gutter-md py-gutter-sm bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="A" aria-pressed="true" class="quiz-opt shrink-0 w-9 h-9 bg-pine-green text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn A là đáp án đúng">A</button>
+              <input type="text" placeholder="Đáp án A" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="B" aria-pressed="false" class="quiz-opt shrink-0 w-9 h-9 bg-winter-surface-high text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn B là đáp án đúng">B</button>
+              <input type="text" placeholder="Đáp án B" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="C" aria-pressed="false" class="quiz-opt shrink-0 w-9 h-9 bg-winter-surface-high text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn C là đáp án đúng">C</button>
+              <input type="text" placeholder="Đáp án C" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="D" aria-pressed="false" class="quiz-opt shrink-0 w-9 h-9 bg-winter-surface-high text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn D là đáp án đúng">D</button>
+              <input type="text" placeholder="Đáp án D" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+          </div>
+        </div>
+
+        <!-- Câu 4 -->
+        <div class="pixel-panel bg-winter-surface-high/60 p-gutter-md flex flex-col gap-gutter-sm" data-correct-group="c4">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-star-gold">Câu 4</span>
+            <span class="correct-label font-body text-label-md text-frost-muted">Đáp án đúng: <strong class="text-star-gold">A</strong></span>
+          </div>
+          <input type="text" placeholder="Nhập nội dung câu hỏi 4..." class="pixel-input w-full px-gutter-md py-gutter-sm bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="A" aria-pressed="true" class="quiz-opt shrink-0 w-9 h-9 bg-pine-green text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn A là đáp án đúng">A</button>
+              <input type="text" placeholder="Đáp án A" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="B" aria-pressed="false" class="quiz-opt shrink-0 w-9 h-9 bg-winter-surface-high text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn B là đáp án đúng">B</button>
+              <input type="text" placeholder="Đáp án B" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="C" aria-pressed="false" class="quiz-opt shrink-0 w-9 h-9 bg-winter-surface-high text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn C là đáp án đúng">C</button>
+              <input type="text" placeholder="Đáp án C" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="D" aria-pressed="false" class="quiz-opt shrink-0 w-9 h-9 bg-winter-surface-high text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn D là đáp án đúng">D</button>
+              <input type="text" placeholder="Đáp án D" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+          </div>
+        </div>
+
+        <!-- Câu 5 -->
+        <div class="pixel-panel bg-winter-surface-high/60 p-gutter-md flex flex-col gap-gutter-sm" data-correct-group="c5">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-star-gold">Câu 5</span>
+            <span class="correct-label font-body text-label-md text-frost-muted">Đáp án đúng: <strong class="text-star-gold">A</strong></span>
+          </div>
+          <input type="text" placeholder="Nhập nội dung câu hỏi 5..." class="pixel-input w-full px-gutter-md py-gutter-sm bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="A" aria-pressed="true" class="quiz-opt shrink-0 w-9 h-9 bg-pine-green text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn A là đáp án đúng">A</button>
+              <input type="text" placeholder="Đáp án A" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="B" aria-pressed="false" class="quiz-opt shrink-0 w-9 h-9 bg-winter-surface-high text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn B là đáp án đúng">B</button>
+              <input type="text" placeholder="Đáp án B" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="C" aria-pressed="false" class="quiz-opt shrink-0 w-9 h-9 bg-winter-surface-high text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn C là đáp án đúng">C</button>
+              <input type="text" placeholder="Đáp án C" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="D" aria-pressed="false" class="quiz-opt shrink-0 w-9 h-9 bg-winter-surface-high text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn D là đáp án đúng">D</button>
+              <input type="text" placeholder="Đáp án D" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GROUP 2: Màn 2 & 6 - Ảnh đôi kỷ niệm -->
+      <section aria-labelledby="group-2-title" class="pixel-panel bg-winter-surface/85 p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b-2 border-[#050814]">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-star-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">photo_library</span>
+            <h2 id="group-2-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-snow-white">2. Màn 2 &amp; 6 - Ảnh đôi kỷ niệm</h2>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-frost-muted shrink-0">2 ảnh</span>
+        </div>
+
+        <p data-design-text-token="body-md" class="font-body text-body-md text-frost-muted">
+          Tải lên 2 bức ảnh khung vuông (1:1) để dùng cho màn ghép hình kỷ niệm và hiển thị trong hộp quà.
+        </p>
+
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <!-- Ảnh 1 -->
+          <div class="flex flex-col gap-gutter-sm" data-photo-slot="1">
+            <input type="file" accept="image/*" class="photo-input hidden">
+            <div class="pixel-input w-full aspect-square bg-winter-surface-high flex flex-col items-center justify-center gap-gutter-xs overflow-hidden relative">
+              <img src alt="Xem trước ảnh đôi 1" class="photo-preview hidden w-full h-full object-cover">
+              <div class="photo-empty flex flex-col items-center gap-gutter-xs px-gutter-sm text-center">
+                <span class="material-symbols-outlined text-title-lg text-frost-muted" aria-hidden="true">image</span>
+                <span data-design-text-token="label-md" class="font-body text-label-md text-frost-muted">Ảnh 1 (1:1)</span>
+              </div>
+            </div>
+            <button type="button" class="upload-slot-btn pixel-btn w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm bg-pine-green hover:bg-pine-green-hover text-snow-white">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_photo_alternate</span>
+              <span data-design-text-token="label-md" class="font-body text-label-md">Tải ảnh 1</span>
+            </button>
+          </div>
+
+          <!-- Ảnh 2 -->
+          <div class="flex flex-col gap-gutter-sm" data-photo-slot="2">
+            <input type="file" accept="image/*" class="photo-input hidden">
+            <div class="pixel-input w-full aspect-square bg-winter-surface-high flex flex-col items-center justify-center gap-gutter-xs overflow-hidden relative">
+              <img src alt="Xem trước ảnh đôi 2" class="photo-preview hidden w-full h-full object-cover">
+              <div class="photo-empty flex flex-col items-center gap-gutter-xs px-gutter-sm text-center">
+                <span class="material-symbols-outlined text-title-lg text-frost-muted" aria-hidden="true">image</span>
+                <span data-design-text-token="label-md" class="font-body text-label-md text-frost-muted">Ảnh 2 (1:1)</span>
+              </div>
+            </div>
+            <button type="button" class="upload-slot-btn pixel-btn w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-sm bg-pine-green hover:bg-pine-green-hover text-snow-white">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_photo_alternate</span>
+              <span data-design-text-token="label-md" class="font-body text-label-md">Tải ảnh 2</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- GROUP 3: Màn 3 - Mê cung tuyết trắng (5 câu hỏi mở cổng) -->
+      <section aria-labelledby="group-3-title" class="pixel-panel bg-winter-surface/85 p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex items-start justify-between gap-gutter-sm pb-gutter-sm border-b-2 border-[#050814]">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-star-gold mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">vpn_key</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 id="group-3-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-snow-white">3. Màn 3 - Mê cung tuyết trắng</h2>
+              <span data-design-text-token="label-md" class="font-body text-label-md text-star-gold">5 câu hỏi mở cổng • Bấm A/B/C/D để chọn đáp án đúng</span>
+            </div>
+          </div>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-frost-muted shrink-0">5 câu</span>
+        </div>
+
+        <!-- Câu 1 -->
+        <div class="pixel-panel bg-winter-surface-high/60 p-gutter-md flex flex-col gap-gutter-sm" data-correct-group="m3_1">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-star-gold">Câu 1</span>
+            <span class="correct-label font-body text-label-md text-frost-muted">Đáp án đúng: <strong class="text-star-gold">A</strong></span>
+          </div>
+          <input id="m3-q1-input" type="text" placeholder="Vd: Anh tìm được em rồi! Mình hẹn hò được bao lâu rồi nhỉ?" class="pixel-input w-full px-gutter-md py-gutter-sm bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="A" aria-pressed="true" class="quiz-opt shrink-0 w-9 h-9 bg-pine-green text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn A là đáp án đúng">A</button>
+              <input type="text" placeholder="Đáp án A" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="B" aria-pressed="false" class="quiz-opt shrink-0 w-9 h-9 bg-winter-surface-high text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn B là đáp án đúng">B</button>
+              <input type="text" placeholder="Đáp án B" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="C" aria-pressed="false" class="quiz-opt shrink-0 w-9 h-9 bg-winter-surface-high text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn C là đáp án đúng">C</button>
+              <input type="text" placeholder="Đáp án C" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="D" aria-pressed="false" class="quiz-opt shrink-0 w-9 h-9 bg-winter-surface-high text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn D là đáp án đúng">D</button>
+              <input type="text" placeholder="Đáp án D" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+          </div>
+        </div>
+
+        <!-- Câu 2 -->
+        <div class="pixel-panel bg-winter-surface-high/60 p-gutter-md flex flex-col gap-gutter-sm" data-correct-group="m3_2">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-star-gold">Câu 2</span>
+            <span class="correct-label font-body text-label-md text-frost-muted">Đáp án đúng: <strong class="text-star-gold">A</strong></span>
+          </div>
+          <input type="text" placeholder="Nhập câu hỏi mở cổng 2..." class="pixel-input w-full px-gutter-md py-gutter-sm bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="A" aria-pressed="true" class="quiz-opt shrink-0 w-9 h-9 bg-pine-green text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn A là đáp án đúng">A</button>
+              <input type="text" placeholder="Đáp án A" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="B" aria-pressed="false" class="quiz-opt shrink-0 w-9 h-9 bg-winter-surface-high text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn B là đáp án đúng">B</button>
+              <input type="text" placeholder="Đáp án B" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="C" aria-pressed="false" class="quiz-opt shrink-0 w-9 h-9 bg-winter-surface-high text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn C là đáp án đúng">C</button>
+              <input type="text" placeholder="Đáp án C" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="D" aria-pressed="false" class="quiz-opt shrink-0 w-9 h-9 bg-winter-surface-high text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn D là đáp án đúng">D</button>
+              <input type="text" placeholder="Đáp án D" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+          </div>
+        </div>
+
+        <!-- Câu 3 -->
+        <div class="pixel-panel bg-winter-surface-high/60 p-gutter-md flex flex-col gap-gutter-sm" data-correct-group="m3_3">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-star-gold">Câu 3</span>
+            <span class="correct-label font-body text-label-md text-frost-muted">Đáp án đúng: <strong class="text-star-gold">A</strong></span>
+          </div>
+          <input type="text" placeholder="Nhập câu hỏi mở cổng 3..." class="pixel-input w-full px-gutter-md py-gutter-sm bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="A" aria-pressed="true" class="quiz-opt shrink-0 w-9 h-9 bg-pine-green text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn A là đáp án đúng">A</button>
+              <input type="text" placeholder="Đáp án A" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="B" aria-pressed="false" class="quiz-opt shrink-0 w-9 h-9 bg-winter-surface-high text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn B là đáp án đúng">B</button>
+              <input type="text" placeholder="Đáp án B" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="C" aria-pressed="false" class="quiz-opt shrink-0 w-9 h-9 bg-winter-surface-high text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn C là đáp án đúng">C</button>
+              <input type="text" placeholder="Đáp án C" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="D" aria-pressed="false" class="quiz-opt shrink-0 w-9 h-9 bg-winter-surface-high text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn D là đáp án đúng">D</button>
+              <input type="text" placeholder="Đáp án D" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+          </div>
+        </div>
+
+        <!-- Câu 4 -->
+        <div class="pixel-panel bg-winter-surface-high/60 p-gutter-md flex flex-col gap-gutter-sm" data-correct-group="m3_4">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-star-gold">Câu 4</span>
+            <span class="correct-label font-body text-label-md text-frost-muted">Đáp án đúng: <strong class="text-star-gold">A</strong></span>
+          </div>
+          <input type="text" placeholder="Nhập câu hỏi mở cổng 4..." class="pixel-input w-full px-gutter-md py-gutter-sm bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="A" aria-pressed="true" class="quiz-opt shrink-0 w-9 h-9 bg-pine-green text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn A là đáp án đúng">A</button>
+              <input type="text" placeholder="Đáp án A" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="B" aria-pressed="false" class="quiz-opt shrink-0 w-9 h-9 bg-winter-surface-high text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn B là đáp án đúng">B</button>
+              <input type="text" placeholder="Đáp án B" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="C" aria-pressed="false" class="quiz-opt shrink-0 w-9 h-9 bg-winter-surface-high text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn C là đáp án đúng">C</button>
+              <input type="text" placeholder="Đáp án C" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="D" aria-pressed="false" class="quiz-opt shrink-0 w-9 h-9 bg-winter-surface-high text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn D là đáp án đúng">D</button>
+              <input type="text" placeholder="Đáp án D" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+          </div>
+        </div>
+
+        <!-- Câu 5 -->
+        <div class="pixel-panel bg-winter-surface-high/60 p-gutter-md flex flex-col gap-gutter-sm" data-correct-group="m3_5">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-star-gold">Câu 5</span>
+            <span class="correct-label font-body text-label-md text-frost-muted">Đáp án đúng: <strong class="text-star-gold">A</strong></span>
+          </div>
+          <input type="text" placeholder="Nhập câu hỏi mở cổng 5..." class="pixel-input w-full px-gutter-md py-gutter-sm bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="A" aria-pressed="true" class="quiz-opt shrink-0 w-9 h-9 bg-pine-green text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn A là đáp án đúng">A</button>
+              <input type="text" placeholder="Đáp án A" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="B" aria-pressed="false" class="quiz-opt shrink-0 w-9 h-9 bg-winter-surface-high text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn B là đáp án đúng">B</button>
+              <input type="text" placeholder="Đáp án B" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="C" aria-pressed="false" class="quiz-opt shrink-0 w-9 h-9 bg-winter-surface-high text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn C là đáp án đúng">C</button>
+              <input type="text" placeholder="Đáp án C" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" data-ans="D" aria-pressed="false" class="quiz-opt shrink-0 w-9 h-9 bg-winter-surface-high text-snow-white font-mono text-mono-sm font-bold flex items-center justify-center" aria-label="Chọn D là đáp án đúng">D</button>
+              <input type="text" placeholder="Đáp án D" class="pixel-input flex-1 px-gutter-sm py-gutter-xs bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GROUP 4: Màn 7 & 8 - Lời nhắn & Quà thật -->
+      <section aria-labelledby="group-4-title" class="pixel-panel-gold bg-winter-surface/85 p-gutter-lg flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between gap-gutter-sm pb-gutter-sm border-b-2 border-[#050814]">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-title-lg text-star-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">redeem</span>
+            <h2 id="group-4-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-snow-white">4. Màn 7 &amp; 8 - Lời nhắn &amp; Quà thật</h2>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label id="heart-msg-label" for="heart-msg-input" data-design-text-token="title-md" class="font-body text-title-md text-snow-white">Lời nhắn trái tim gửi em</label>
+          <input id="heart-msg-input" type="text" placeholder="Lời nhắn ngắn hiện trên con đường ánh sáng..." class="pixel-input w-full px-gutter-md py-gutter-sm bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label id="letter-label" for="letter-input" data-design-text-token="title-md" class="font-body text-title-md text-snow-white">Nội dung thư tay Giáng Sinh (từ anh)</label>
+          <textarea id="letter-input" rows="4" placeholder="Viết những dòng tâm sự gửi người thương khi mở hộp quà màn cuối..." class="pixel-input w-full px-gutter-md py-gutter-sm bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0"></textarea>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <label id="real-gift-label" for="real-gift-input" data-design-text-token="title-md" class="font-body text-title-md text-snow-white">Bật mí quà thật bí mật dành cho em</label>
+          <input id="real-gift-input" type="text" placeholder="Vd: Hộp quà nhỏ đang chờ em dưới gốc thông / Trong cốp xe..." class="pixel-input w-full px-gutter-md py-gutter-sm bg-winter-surface-high font-body text-body-md text-snow-white placeholder:text-frost-muted focus:border-star-gold focus:ring-0">
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom Submit Bar -->
+    <footer class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-winter-night/95 border-t-2 border-[#050814] px-page-margin py-gutter-md">
+      <a id="submit-quiz-btn" href="../dat-lich/DatLich.html" class="pixel-btn w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md bg-star-gold hover:bg-amber-400 text-on-gold">
+        <span id="submit-quiz-label" data-design-text-token="label-lg" class="font-body text-label-lg">Hoàn tất &amp; Tạo mã QR thanh toán →</span>
+      </a>
+    </footer>
+
+  </div>
+
+  <script>
+    // Gift version mode switcher (Nam tặng Nữ / Nữ tặng Nam)
+    const giftModeConfig = {
+      'boy-to-girl': {
+        hint: 'Bạn nam tạo tặng bạn nữ',
+        m1q1: 'Vd: Đố em anh thích điều gì ở em nhất?',
+        m1q2: 'Vd: Lần đầu hai đứa đi chơi là ở đâu?',
+        m3q1: 'Vd: Anh tìm được em rồi! Mình hẹn hò được bao lâu rồi nhỉ?',
+        heartLabel: 'Lời nhắn trái tim gửi em',
+        letterLabel: 'Nội dung thư tay Giáng Sinh (từ anh)',
+        giftLabel: 'Bật mí quà thật bí mật dành cho em',
+        giftPlaceholder: 'Vd: Hộp quà nhỏ đang chờ em dưới gốc thông / Trong cốp xe...'
+      },
+      'girl-to-boy': {
+        hint: 'Bạn nữ tạo tặng bạn nam',
+        m1q1: 'Vd: Đố anh em thích ăn món gì nhất?',
+        m1q2: 'Vd: Em hay gọi anh là gì?',
+        m3q1: 'Vd: Lần đầu mình nắm tay nhau là ở đâu?',
+        heartLabel: 'Lời nhắn trái tim gửi anh',
+        letterLabel: 'Nội dung thư tay Giáng Sinh (từ em)',
+        giftLabel: 'Bật mí quà thật bí mật dành cho anh',
+        giftPlaceholder: 'Vd: Hộp quà nhỏ đang chờ anh dưới gốc thông / Trong balo...'
+      }
+    };
+
+    const modeHint = document.getElementById('gift-mode-hint');
+    const m1q1Input = document.getElementById('m1-q1-input');
+    const m1q2Input = document.getElementById('m1-q2-input');
+    const m3q1Input = document.getElementById('m3-q1-input');
+    const heartMsgLabel = document.getElementById('heart-msg-label');
+    const letterLabel = document.getElementById('letter-label');
+    const realGiftLabel = document.getElementById('real-gift-label');
+    const realGiftInput = document.getElementById('real-gift-input');
+
+    document.querySelectorAll('[data-gift-mode]').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const mode = tab.dataset.giftMode;
+        const cfg = giftModeConfig[mode];
+        if (!cfg) return;
+
+        document.querySelectorAll('[data-gift-mode]').forEach((t) => {
+          t.setAttribute('aria-pressed', 'false');
+          t.classList.remove('bg-pine-green');
+          t.classList.add('bg-winter-surface-high');
+        });
+        tab.setAttribute('aria-pressed', 'true');
+        tab.classList.remove('bg-winter-surface-high');
+        tab.classList.add('bg-pine-green');
+
+        modeHint.textContent = cfg.hint;
+        m1q1Input.placeholder = cfg.m1q1;
+        m1q2Input.placeholder = cfg.m1q2;
+        m3q1Input.placeholder = cfg.m3q1;
+        heartMsgLabel.textContent = cfg.heartLabel;
+        letterLabel.textContent = cfg.letterLabel;
+        realGiftLabel.textContent = cfg.giftLabel;
+        realGiftInput.placeholder = cfg.giftPlaceholder;
+      });
+    });
+
+    // Correct-answer selector per question (A / B / C / D)
+    document.querySelectorAll('[data-correct-group]').forEach((group) => {
+      const btns = group.querySelectorAll('.quiz-opt');
+      const labelStrong = group.querySelector('.correct-label strong');
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          btns.forEach((b) => {
+            b.setAttribute('aria-pressed', 'false');
+            b.classList.remove('bg-pine-green');
+            b.classList.add('bg-winter-surface-high');
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.remove('bg-winter-surface-high');
+          btn.classList.add('bg-pine-green');
+          if (labelStrong) labelStrong.textContent = btn.dataset.ans;
+        });
+      });
+    });
+
+    // Couple photo upload + preview (2 square slots)
+    document.querySelectorAll('[data-photo-slot]').forEach((slot) => {
+      const input = slot.querySelector('.photo-input');
+      const btn = slot.querySelector('.upload-slot-btn');
+      const preview = slot.querySelector('.photo-preview');
+      const empty = slot.querySelector('.photo-empty');
+
+      btn.addEventListener('click', () => input.click());
+      input.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          preview.src = ev.target.result;
+          preview.classList.remove('hidden');
+          empty.classList.add('hidden');
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+  </script>
+
+
+</body></html>
